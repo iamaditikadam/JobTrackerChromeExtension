@@ -1,0 +1,11 @@
+# OS noise
+.DS_Store
+Thumbs.db
+
+# zips / logs
+*.zip
+*.log
+
+# local secrets/config if you add them later
+config.json
+secrets.json

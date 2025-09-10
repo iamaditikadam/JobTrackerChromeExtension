@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body{font:14px/1.4 system-ui,sans-serif;padding:12px;width:320px}
+    label{display:block;margin:8px 0 4px}
+    input,select,textarea{width:100%;padding:6px}
+    .row{display:flex;gap:8px}.row>div{flex:1}
+    button{margin-top:10px;width:100%;padding:10px}
+    .muted{color:#666;font-size:12px;margin-top:6px}
+    .btn{
+  width:100%; padding:10px; border-radius:8px; border:1px solid #d1d5db;
+  background:#e5e7eb; color:#111; transition:background .2s,border-color .2s, color .2s, transform .05s;
+}
+.btn:hover{ transform: translateY(-1px); }
+.btn:disabled{ opacity:.75; cursor:not-allowed; transform:none; }
+
+.btn.is-saving{ background:#f59e0b; border-color:#f59e0b; color:#fff; }   /* amber */
+.btn.is-success{ background:#10b981; border-color:#10b981; color:#fff; } /* green */
+.btn.is-error{ background:#ef4444; border-color:#ef4444; color:#fff; }   /* red */
+
+  </style>
+</head>
+<body>
+  <h3>Log Job Application</h3>
+
+  <label>Date</label><input id="dateApplied" type="date">
+
+  <div class="row">
+    <div><label>Company</label><input id="company"></div>
+    <div><label>Role</label><input id="role"></div>
+  </div>
+
+  <div class="row">
+    <div><label>Source</label><input id="source" placeholder="LinkedIn/Seek/Company"></div>
+    <div><label>Status</label>
+      <select id="status">
+        <option>Applied</option>
+        <option>Phone screen</option>
+        <option>Interview</option>
+        <option>Offer</option>
+        <option>Rejected</option>
+      </select>
+    </div>
+  </div>
+
+  <label>Job URL</label><input id="jobUrl">
+  <label>Contact</label><input id="contact">
+  <label>Notes</label><textarea id="notes" rows="3"></textarea>
+
+  <button id="saveBtn" class="btn">Save to Sheet</button>
+  <div id="msg" class="muted"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
